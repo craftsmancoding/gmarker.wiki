@@ -58,11 +58,41 @@ For example, if your MODX site had a folders for pages 12, 13, and 14, each fold
 
 Note that the &address or &latlng parameter is *required* to center the map! 
 
+=== Searching by TV ===
 
-=== Marker Color ===
+Say for example you want your map to show all locations that share a particular TV value, e.g. all locations in the same zipcode.
 
-Coming...
 
-=== Custom Icons ===
 
-Coming...
+
+=== Showing checkboxes ===
+
+In this example, we want checkboxes to show/hide groups of markers.  Each page (using template 8) has a TV named "category", which stores a page ID (we're using a Resource TV).   
+
+ [[Gmarker? &latlng=`[[*latitude]],[[*longitude]]` &templates=`8` &zoom=`8` 
+ &checkbox=`1` &group=`category` &groupCallback=`getCategoryName` ]]
+
+Remember: if you want to use the checkbox option, you should set the following 3 parameters together:
+
+* &checkbox
+* &group
+* &groupCallback
+
+Since our TV stores an integer page ID, we are going to use a callback function (referenced by &groupCallback) to convert the value into something useful.
+
+==== Your Callback Snippet ====
+
+In this example, we name our snippet *getCategoryName*:
+
+ <?php
+ /** 
+  * @param string $group  -- the name of the group.  When &group=`category`, this is a page id
+  * @return string a page title
+  */
+ $page = $modx->getObject('modResource', $group);
+ if ($page) {
+    return $page->get('pagetitle');
+ }
+ else {
+    return 'Unknown';
+ }
