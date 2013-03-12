@@ -62,8 +62,10 @@ Note that the &address or &latlng parameter is *required* to center the map!
 
 Say for example you want your map to show all locations that share a particular TV value, e.g. all locations in the same zipcode.
 
+ [[Gmarker? &latlng=`[[*latitude]],[[*longitude]]` &templates=`8` &zoom=`8` 
+ &tvName=`zipcode` &tvValue=`90042` ]]
 
-
+This will show all pages that are using template 8 and are in the 90042 zip code.  
 
 === Showing checkboxes ===
 
