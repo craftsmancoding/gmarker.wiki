@@ -39,7 +39,7 @@ The *Gmarker* Snippet uses some of the same parameters as the https://github.com
 * *&group* _(string)_ the name of a resource field or TV that should be used to group results into colors.  For example, if you want pins to be colored according to zipcode, then you might use "&group=`zipcode`" in your snippet call. 
 * *&checkbox* _(boolean)_ if set to 1, the placeholder "gmarker.checkboxes" will contain checkboxes to control the showing/hiding of groups of pins on the map.  The &group option should also be set. Default: 0
 * *&groupCallback* _(string)_ name of a snippet that will alter the returned group names.  This is useful if you need to perform grouping on a field that is stored as an id (e.g. a categories stored as page ids).  By using a callback function, you can convert the page ids to the category names (e.g. to the "pagetitle"). The snippet should accept a parameter named "group" and return a string.
-
+* *&debug* _(integer)_ if you set this to 1, the SQL query will be returned.
 *The &address or the &latlng parameter are REQUIRED to center the map!*
 
 == Retrofitting ==
