@@ -10,8 +10,8 @@ See this video for a quick overview: http://youtu.be/13gK6jiZ1RI
 * *&latlng* _(string)_ latitude,longitude coordinates (comma-separated). Overrides &address.
 * *&address* _(string)_ what you might type into a Google map search. Defaults to the *gmarker.format_string*, which in turn inherits values from the page on which the Snippet appears.
 * *&type* _ROADMAP | TERRAIN | SATELLITE_ the type of map you wish to generate. Default: ROADMAP
-* *&height* _(integer)_ desired map height in pixels.  Defaults to System Setting *gmarker.default_height*.
-* *&width* _(integer)_ desired map width in pixels.  Defaults to System Setting *gmarker.default_width*.
+* *&height* _(string)_ desired map height (specify `px` or `%` -- v1 was pixels only).  Defaults to System Setting *gmarker.default_height*.
+* *&width* _(string)_ desired map width (specify `px` or `%` -- v1 was pixels only).  Defaults to System Setting *gmarker.default_width*.
 * *&static* _(boolean)_ set this to 1 if want your map to be fixed. Default is 0. TODO: NOT YET INTEGRATED
 * *&zoom* _(integer_) default is 15.
 
