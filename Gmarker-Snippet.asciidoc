@@ -8,8 +8,8 @@ The *Gmarker* Snippet uses some of the same parameters as the https://github.com
 
 * *&latlng* _(string)_ latitude,longitude coordinates (comma-separated) defining the map center. Overrides &address.  If omitted, the map will be centered on the first result.
 * *&address* _(string)_ address representing the center of the map. If omitted, the map will be centered on the first result.
-* *&height* _(integer)_ desired map height in pixels.  Defaults to System Setting *gmarker.default_height*.
-* *&width* _(integer)_ desired map width in pixels.  Defaults to System Setting *gmarker.default_width*.
+* *&height* _(string)_ desired map height (specify `px` or `%` -- v1 was pixels only).  Defaults to System Setting *gmarker.default_height*.
+* *&width* _(string)_ desired map width (specify `px` or `%` -- v1 was pixels only).  Defaults to System Setting *gmarker.default_width*.
 * *&id* _(string)_ the CSS id of the outputted div (identified by &outTpl).  Defaults to *map*
 * *&class* _(string)_ the CSS class of the outputted div (identified by &outTpl).  Default is _empty_.
 * *&zoom* _(integer_) default is 15.
