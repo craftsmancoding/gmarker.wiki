@@ -1,10 +1,10 @@
-The Gmarker Snippet can be used as a regular Snippet or as a hook (e.g. for the FormIt Snippet). See https://github.com/craftsmancoding/gmarker/wiki/Glocation-Snippet[Glocation Snippet] for how to use this a regular stand-alone Snippet.
+The Gmarker Snippet can be used as a regular Snippet or as a hook (e.g. for the FormIt Snippet). See https://github.com/craftsmancoding/gmarker/wiki/Glocation-Snippet[Glocation Snippet] for how to use this as a regular stand-alone Snippet.
 
 When used as a hook (e.g. for Formit or for the Login's Register Snippet), the Snippet parameters are irrelevant and you must instead rely on the system settings or on data passed in the form. Any fields referenced in your *gmarker.formatting_string* must be available as form fields and accessible via the $hook->getValue() method.  After executing, the Glocation hook will add 2 fields named after the *gmarker.lat_tv* and *gmarker.lng_tv*.  This is useful if another hook writes this data to the database.
 
 == Example ==
 
-Make sure your form passes all the information required to construct a valid address. E.g. if your gmarker.formatting_string is "[[+address]],[[+city]],[[+state]]", then the following FormIt call could be used to perform Geocoding.
+Make sure your form passes all the information required to construct a valid address using your formatting string. E.g. if your gmarker.formatting_string is "[[+address]],[[+city]],[[+state]]", then the following FormIt call could be used to perform Geocoding:
 
  [[!FormIt?
    &hooks=`Glocation,write2database`
@@ -27,7 +27,7 @@ Make sure your form passes all the information required to construct a valid add
     <input type="submit" value="Submit" />
  </form>
 
-In this example, if *gmarker.lat_tv* were set to "latitude" and the *gmarker.lng_tv* were set to "longitude", then the values of the form would be appended to the other form data.
+Assuming that *gmarker.lat_tv* were set to "latitude" and the *gmarker.lng_tv* were set to "longitude" in this example, then the location values would be appended to the other form data:
 
 ==== Before: ====
 
@@ -67,6 +67,8 @@ You can also pass hidden form fields to specify the values for the following opt
 * *gmarker.region*  _(defaults to System Setting)_
 * *gmarker.language*  _(defaults to System Setting)_
 
+WARNING: The *gmarker.formatting_string* _cannot_ be set via a hidden field: the System Setting _must_ be set.  This is because placeholder tags are parsed if they are placed on the page.
+
 === Overriding System Settings ===
 
  <input type="hidden" name="gmarker.lat_tv" value="lat" />
@@ -74,7 +76,3 @@ You can also pass hidden form fields to specify the values for the following opt
 This would cause the latitude information to be written to a new field named "lat", regardless of the *gmarker.lat_tv* System Setting.  Subsequent hooks could access the data by referencing that name:
 
  $hook->getValue('lat');
-
-== Warning ==
-
-The *gmarker.formatting_string* _cannot_ be set via a hidden field: the System Setting _must_ be set.  This is because placeholder tags are parsed if they are placed on the page.
