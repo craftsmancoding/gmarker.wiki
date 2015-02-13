@@ -1,0 +1,102 @@
+WARNING: This page documents a deprecated version of this Snippet contained only in version 1 of the Gmarker Extra.
+
+Gmarker (v1) is a simplified version of the http://rtfm.modx.com/display/ADDON/getResources[getResources] Snippet (from which it borrows several parameters).  Gmarker uses latitude/longitude coordinates contained on MODX pages to draw markers on a map (e.g. for a store locator).  Use it when your MODX pages contain location information that you would like to display graphically on a map.  For example, your pages might contain TVs for address, city, state, and zip.
+
+image::http://maps.googleapis.com/maps/api/staticmap?center=-12.043333,-77.028333&size=610x300&sensor=true&zoom=15&markers=-12.043333,-77.028333&markers=size:small%7C-12.045333,-77.034&markers=color:blue%7C-12.045633,-77.022[Map with Markers]
+
+== Parameters ==
+
+The *Gmarker* Snippet uses some of the same parameters as the https://github.com/craftsmancoding/gmarker/wiki/Gmap-Snippet[Gmap Snippet], but this Snippet will place markers on the map -- this can be used for https://developers.google.com/maps/articles/phpsqlsearch_v3[store locator] functionality.
+
+* *&latlng* _(string)_ latitude,longitude coordinates (comma-separated) defining the map center. Overrides &address.  If omitted, the map will be centered on the first result.
+* *&address* _(string)_ address representing the center of the map. If omitted, the map will be centered on the first result.
+* *&height* _(string)_ desired map height (specify `px` or `%` -- v1 was pixels only).  Defaults to System Setting *gmarker.default_height*.
+* *&width* _(string)_ desired map width (specify `px` or `%` -- v1 was pixels only).  Defaults to System Setting *gmarker.default_width*.
+* *&id* _(string)_ the CSS id of the outputted div (identified by &outTpl).  Defaults to *map*
+* *&class* _(string)_ the CSS class of the outputted div (identified by &outTpl).  Default is _empty_.
+* *&zoom* _(integer_) default is 15.
+* *&type* ROADMAP | TERRAIN | SATELLITE the type of map you wish to generate. Default: ROADMAP
+* *&headTpl* _(string)_ optional Chunk name.  The referenced Chunk is what is piped into your document head. Default: gmarkershead
+* *&markerTpl* _(string)_ optional Chunk name.  The referenced Chunk contains Javascript variables defining a google.maps.Marker object. Default: gmarker
+* *&resultTpl* _(string)_ optional Chunk name. The referenced Chunk contains HTML to format a single search result (i.e. a blurb) describing a corresponding pin on the map. &showResults must be set to 1, and somewhere on the calling page, you must use the "gmarker.results" placeholder. Default: gresult
+* *&outTpl* _(string)_ optional Chunk name used to process the final output (usually just a div tag which gets written to via Javascript). Default: g_out
+* *&showResults* _(boolean)_ if set, a list will be generated with a blurb of text for each pin.  The &resultTpl formats each result.  Somewhere on the calling page, you must use the "gmarker.results" placeholder: the list will be written to that placeholder. Default: 0
+* *&secure* connect using HTTPS. Defaults to System Setting.
+* *&showDeleted* _(boolean)_ _Borrowed from getResources_
+* *&showUnpublished* _(boolean)_ _Borrowed from getResources_
+* *&showHidden* _(boolean)_ _Borrowed from getResources_
+* *&hideContainers* _(boolean)_ _Borrowed from getResources_
+* *&limit* _(integer)_ _Borrowed from getResources_
+* *&tvPrefix* _(string)_ _Borrowed from getResources_. Default: '' (empty string). NOTE: getResources uses a default of "tv."!
+* *&resources* _(string)_ _Borrowed from getResources_. Comma-seprated list of resources.
+* *&parents* _(string)_ _Borrowed from getResources_. Comma-seprated list of parent folders whose children contain location information.
+* *&templates* _(integer)_ Comma-separated list of template IDs. This is useful if you only want to return results that use a given template(s). 
+* *&tvName* _(string)_ name of a TV that you want to filter by. Used in conjunction with &tvValue
+* *&tvValue* _(string)_ comma-separated list of valid values. A record must have one of the listed values in the TV specified by &tvName for it to be included in the result set.  Used in conjunction with &tvName. E.g. if &tvName is "color" and &tvValue is "red,blue,green", then only records that are red, blue, or green will be returned.
+* *&shadow* _(boolean)_ Should each pin have a shadow? If set to 0, then the [[+shadow]] placeholder will include a value of '"flat":true,' (Your markerTpl must include appropriate code).  Default: 1
+* *&drop* _(boolean)_ Should pins be dropped onto the map? If set to 1, then the [[+drop]] placeholder will contain a value of '"animation": google.maps.Animation.DROP,'. Default: 0
+* *&info* _(boolean)_ should an info window be shown? Default: 1
+* *&infoTpl* _(string)_ name of Chunk used to display an info window on click. Default: ginfo. &info must be set to 1.
+* *&suppressLookup* _(boolean)_ by default, any resources turned up by the query that do not contain latitude and longitude information will trigger a call to the Google Geocoding API. This is done so that the latitude and longitude information can be looked up and saved automatically in much the same way as the Geocoding Plugin.  With large result sets, however, this behavior can trigger a landslide of lookups and result in a very slow page load.  Default: 0.
+* *&group* _(string)_ the name of a resource field or TV that should be used to group results into colors.  For example, if you want pins to be colored according to zipcode, then you might use "&group=`zipcode`" in your snippet call. 
+* *&checkbox* _(boolean)_ if set to 1, the placeholder "gmarker.checkboxes" will contain checkboxes to control the showing/hiding of groups of pins on the map.  The &group option should also be set. Default: 0
+* *&groupCallback* _(string)_ name of a snippet that will alter the returned group names.  This is useful if you need to perform grouping on a field that is stored as an id (e.g. a categories stored as page ids).  By using a callback function, you can convert the page ids to the category names (e.g. to the "pagetitle"). The snippet should accept a parameter named "group" and return a string.
+* *&debug* _(integer)_ if you set this to 1, the SQL query will be returned.
+*The &address or the &latlng parameter are REQUIRED to center the map!*
+
+== Retrofitting ==
+
+A powerful feature of this Snippet is its ability to look up the latitude and longitude coordinates of any page that is queried.  This is useful if you had pages on your site _before_ you installed the Gmarker AddOn.  Normally, saving a page will rely on the Geocoding Plugin to perform the latitude/longitude lookups, but the Gmarker Snippet can perform this action in bulk so long as the *&suppressLookup* parameter is not set to 1. 
+
+WARNING: it can take a long time to perform multiple geocoding lookups!  So the first time you run the Gmarker snippet might take a long time, and the map may fail to load.  Rest assured: each lookup is cached, and the results are written back to the pages so the long execution time should only occur the first time you run the Snippet.  Remember: once your pages have latitude and longitude information saved to them, the Google Geocoding API is not needed.
+
+== Examples ==
+
+=== Simplest Example ===
+
+For example, if your MODX site had a folders for pages 12, 13, and 14, each folder containing pages with address information, then the following would create a map with markers for each location:
+
+ [[Gmarker? &address=`New York,NY` &parents=`12,13,14` &zoom=`7`]]
+
+Note that the &address or &latlng parameter is *required* to center the map! 
+
+=== Searching by TV ===
+
+Say for example you want your map to show all locations that share a particular TV value, e.g. all locations in the same zipcode.
+
+ [[Gmarker? &latlng=`[[*latitude]],[[*longitude]]` &templates=`8` &zoom=`8` 
+ &tvName=`zipcode` &tvValue=`90042` ]]
+
+This will show all pages that are using template 8 and are in the 90042 zip code.  
+
+=== Showing checkboxes ===
+
+In this example, we want checkboxes to show/hide groups of markers.  Each page (using template 8) has a TV named "category", which stores a page ID (we're using a Resource TV).   
+
+ [[Gmarker? &latlng=`[[*latitude]],[[*longitude]]` &templates=`8` &zoom=`8` 
+ &checkbox=`1` &group=`category` &groupCallback=`getCategoryName` ]]
+
+Remember: if you want to use the checkbox option, you should set the following 3 parameters together:
+
+* &checkbox
+* &group
+* &groupCallback
+
+Since our TV stores an integer page ID, we are going to use a callback function (referenced by &groupCallback) to convert the value into something useful.
+
+==== Your Callback Snippet ====
+
+In this example, we name our snippet *getCategoryName*:
+
+ <?php
+ /** 
+  * @param string $group  -- the name of the group.  When &group=`category`, this is a page id
+  * @return string a page title
+  */
+ $page = $modx->getObject('modResource', $group);
+ if ($page) {
+    return $page->get('pagetitle');
+ }
+ else {
+    return 'Unknown';
+ }
