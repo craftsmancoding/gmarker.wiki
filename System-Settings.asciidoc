@@ -2,9 +2,9 @@ The Gmarker extra includes the following MODX System Settings
 
 == gmarker.apikey (string) ==
 
-This is the API Key needed to access various Google services.  During testing, an API key was not required, but the AddOn has been written to support its use (presumably, omitting the API key is frowned upon by Google).
+WARNING: Although the API key is not always required, it is strongly recommended.  You can access access the Google Maps API without an API key, but access is limited and requests may pegged to your IP address: this can be problematic if you are on a shared server.
 
-Log into https://code.google.com/apis/console using your Google account, activate the Google Maps API v3 and the Static Maps API, then click on the API Access and copy your key here.  See https://developers.google.com/maps/documentation/javascript/tutorial#api_key for more info.
+To get your Google Maps API key, log into https://code.google.com/apis/console using your Google account, activate the **Google Maps API v3** and the Static Maps API, then click on the API Access and copy your key here.  See https://developers.google.com/maps/documentation/javascript/tutorial#api_key for more info.
 
 
 == gmarker.formatting_string (string) ==
