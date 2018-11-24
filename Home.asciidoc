@@ -2,7 +2,7 @@
 
 Gmarker is an integration of the https://developers.google.com/maps/[Google Maps API (v3)] for MODX Revolution which lets you easily display maps with markers on your site.  It perform geocoding on address information and cache the results.
 
-**UPDATE**: Unfortunately, as of July 16th, 2018, the Google Maps API lookups on which this extra depends are no longer free! See https://developers.google.com/maps/billing/important-updates[Google} for more info. 
+**UPDATE**: Unfortunately, as of July 16th, 2018, the Google Maps API lookups on which this extra depends are no longer free! See https://developers.google.com/maps/billing/important-updates[Google] for more info. 
 
 == Components ==
 
