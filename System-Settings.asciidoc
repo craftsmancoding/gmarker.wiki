@@ -2,7 +2,7 @@ The Gmarker extra includes the following MODX System Settings
 
 == gmarker.apikey (string) ==
 
-WARNING: Although the API key is not always required, it is strongly recommended.  Without an API key, your access is limited and requests may pegged to your IP address: this can be problematic if you are on a shared server.
+WARNING: Although the API key is not always required, it is strongly recommended.  Without an API key, your access is limited and requests may get attributed to IP address: this can be problematic if you are on a shared server.
 
 To get your Google Maps API key, log into https://code.google.com/apis/console using your Google account, activate the **Google Maps API v3** and the **Static Maps API**, then click on the API Access and copy your key here.  See https://developers.google.com/maps/documentation/javascript/tutorial#api_key for more info.
 
